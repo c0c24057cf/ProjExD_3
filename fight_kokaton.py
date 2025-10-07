@@ -140,12 +140,32 @@ class Bomb:
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
 
+class Score:
+    """
+    scoreクラス
+    """
+    def __init__(self):
+        self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体",30)  # フォントの設定
+        self.colore = (0,0,255)  # 文字色
+        self.value=0  # スコアの初期値
+
+        self.img = self.fonto.render(f"Score: {self.value}",0,self.colore)  # 文字列surfaceの生成
+        self.rct=self.img.get_rect(center=(100,HEIGHT-50))  # 文字列の座標
+        
+    def update(self,screen: pg.Surface):
+     """
+     score アップデート
+     """
+     self.img=self.fonto.render(f"Score:{self.value}",0,self.colore)  # 文字列のスコアを表示させるsurfaceの生成
+     screen.blit(self.img,self.rct)  # スクリーンにブリット
+
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
+    score = Score()  # 課題1
 
     bomb = Bomb((255, 0, 0), 10)
     bombs = []
@@ -170,9 +190,9 @@ def main():
             if bird.rct.colliderect(bomb.rct):
             # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
                 fonto = pg.font.Font(None, 80)
-                txt = fonto.render("Game Over", True,(255,0,0))
+                txt = fonto.render("Game Over", True,(255,0,0))  # gameoverの表示
                 screen.blit(txt,[WIDTH//2-150,HEIGHT//2])
-                bird.change_img(9, screen)
+                bird.change_img(8, screen)
                 pg.display.update()
                 time.sleep(1)
                 pg.display.update()
@@ -184,6 +204,7 @@ def main():
                     # ビームと爆弾の衝突判定
                     beam, bombs[b] = None, None
                     bird.change_img(6, screen)
+                    score.value += 1  # スコアアップ
         bombs = [bomb for bomb in bombs if bomb is not None]
         
 
@@ -193,6 +214,7 @@ def main():
             beam.update(screen)   
         for bomb in bombs:
             bomb.update(screen)
+        score.update(screen)  # スコア描画
         pg.display.update()
         tmr += 1
         clock.tick(50)

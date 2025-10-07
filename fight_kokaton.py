@@ -165,7 +165,7 @@ def main():
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
-    score = Score()  # 課題1
+    score = Score()  # スコアの生成
 
     bomb = Bomb((255, 0, 0), 10)
     bombs = []
